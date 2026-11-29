@@ -42,3 +42,4 @@ function renderStats(){let t=document.getElementById('kind').value,s=stats[t],ks
 function setStat(t,k,v){stats[t][k]=Math.max(0,Number(v)||0);localStorage.setItem('scStats',JSON.stringify(stats));renderStats()}
 function restore(){if(confirm('모든 말의 능력치를 기본값으로 되돌릴까?')){stats=JSON.parse(JSON.stringify(base));localStorage.setItem('scStats',JSON.stringify(stats));renderStats()}}
 </script></body></html>
+<!-- redeploy trigger: 2026-11-29 -->
