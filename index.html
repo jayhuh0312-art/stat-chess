@@ -322,7 +322,7 @@
 <script>
 const glyph={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟',TR:'♜̸',WA:'♟✦',DO:'♟◆',WM:'✣'};
 const names={K:'킹',Q:'퀸',R:'룩',B:'비숍',N:'나이트',P:'폰',TR:'템페스트 룩',WA:'와스프',DO:'도저',WM:'윈드밀'};
-const descriptions={P:'앞으로 한 칸 이동해. 첫 이동이면 두 칸 전진할 수 있어. 상대 기물은 앞 대각선 한 칸에서 잡아.',N:'가로·세로 중 한 방향으로 두 칸, 옆으로 한 칸 이동해. 다른 기물을 뛰어넘을 수 있어.',B:'대각선 방향으로 막히지 않는 한 원하는 만큼 이동해.',R:'가로 또는 세로 방향으로 막히지 않는 한 원하는 만큼 이동해.',Q:'가로·세로·대각선으로 막히지 않는 한 원하는 만큼 이동해.',K:'주변 8방향으로 한 칸씩 이동해. 킹이 쓰러지면 게임에서 패배해.',TR:'가로와 세로 방향으로 원하는 만큼 이동할 수 있어. 여기에 L자 모양으로 다른 기물을 뛰어넘는 도약도 할 수 있어.',WA:'앞쪽으로는 룩처럼 한 방향의 직선으로 막히지 않는 한 여러 칸 이동해. 뒤쪽으로는 비숍처럼 대각선 두 방향으로 막히지 않는 한 여러 칸 이동할 수 있어. 백과 흑은 앞뒤 방향이 서로 반대야.',DO:'앞쪽 가로 방향으로 최대 다섯 칸 이동해. 이동 경로에 있는 다른 기물을 뛰어넘을 수 있지만, 나이트처럼 L자 모양으로 이동하지는 않아. 뒤쪽으로는 이동할 수 없어.',WM:'이동할 때마다 비숍형과 룩형이 번갈아 바뀌어. 비숍형은 대각선 방향으로, 룩형은 가로·세로 방향으로 원하는 만큼 이동해.'};
+const descriptions={P:'앞으로 한 칸 이동해. 첫 이동이면 두 칸 전진할 수 있어. 상대 기물은 앞 대각선 한 칸에서 잡아.',N:'가로·세로 중 한 방향으로 두 칸, 옆으로 한 칸 이동해. 다른 기물을 뛰어넘을 수 있어.',B:'대각선 방향으로 막히지 않는 한 원하는 만큼 이동해.',R:'가로 또는 세로 방향으로 막히지 않는 한 원하는 만큼 이동해.',Q:'가로·세로·대각선으로 막히지 않는 한 원하는 만큼 이동해.',K:'주변 8방향으로 한 칸씩 이동해. 킹이 쓰러지면 게임에서 패배해.',TR:'가로와 세로 방향으로 원하는 만큼 이동할 수 있어. 여기에 L자 모양으로 다른 기물을 뛰어넘는 도약도 할 수 있어.',WA:'앞쪽으로는 룩처럼 직선 한 방향으로 막히기 전까지 이동해. 뒤쪽으로는 비숍처럼 대각선 두 방향으로 막히기 전까지 이동해. 백은 오른쪽, 흑은 왼쪽이 앞쪽이야.',DO:'백은 오른쪽, 흑은 왼쪽으로 앞쪽 가로 방향 최대 다섯 칸 이동해. 이동 경로의 기물은 뛰어넘을 수 있고, 빈 칸이나 상대 기물이 있는 칸에 착지할 수 있어. 나이트처럼 L자 이동이나 뒤쪽 이동은 할 수 없어.',WM:'이동할 때마다 비숍형과 룩형이 번갈아 바뀌어. 비숍형은 대각선 방향으로, 룩형은 가로·세로 방향으로 원하는 만큼 이동해.'};
 const base={P:{hp:100,atk:25,hit:90,dodge:13,crit:17},N:{hp:130,atk:35,hit:88,dodge:18,crit:20},B:{hp:120,atk:30,hit:92,dodge:14,crit:18},R:{hp:180,atk:45,hit:95,dodge:8,crit:15},Q:{hp:200,atk:55,hit:93,dodge:15,crit:22},K:{hp:250,atk:40,hit:90,dodge:10,crit:10},TR:{hp:190,atk:48,hit:92,dodge:12,crit:18},WA:{hp:105,atk:27,hit:91,dodge:17,crit:18},DO:{hp:115,atk:30,hit:88,dodge:16,crit:15},WM:{hp:145,atk:36,hit:91,dodge:14,crit:19}};
 let deckBack=(JSON.parse(localStorage.getItem('scDeckBack')||'null')||['R','N','B','Q','K','B','N','R']).map(t=>t==='BA'?'R':t);let selectedDeckSlot=null;const extraPieces=[{id:'TR',name:'템페스트 룩',glyph:glyph.TR},{id:'WA',name:'와스프',glyph:glyph.WA},{id:'DO',name:'도저',glyph:glyph.DO},{id:'WM',name:'윈드밀',glyph:glyph.WM}];let battleAdvance=null,battleFinal=null,gameOver=false;let stats={...JSON.parse(JSON.stringify(base)),...(JSON.parse(localStorage.getItem('scStats')||'null')||{})},board=[],turn='w',mode='offline',sel=null,moves=[],scores={w:0,b:0},aiLevel='normal',soundOn=true,musicOn=true,musicVolume=.28,sfxVolume=.7,battleBusy=false,audioCtx=null,musicTimer=null,musicScene="home",musicStep=0;
 function hide(){['home','game','stats','tutorial','studio','deck'].forEach(x=>document.getElementById(x).classList.add('hidden'))}function home(){hide();document.getElementById('home').classList.remove('hidden');closeModal();setSceneMusic('home')}
@@ -370,8 +370,21 @@ if(p.t==='P'){let d=p.c==='w'?-1:1;if(r+d>=0&&r+d<8&&!board[r+d][c]){out.push({r
 if(p.t==='N'||p.t==='TR')jump([[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]);
 if(p.t==='K')for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dy||dx)add(r+dy,c+dx);
 if(p.t==='R'||p.t==='TR')slide([[1,0],[-1,0],[0,1],[0,-1]]);if(p.t==='B')slide([[1,1],[1,-1],[-1,1],[-1,-1]]);if(p.t==='Q')slide([[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]);
-if(p.t==='WA'){let f=p.c==='w'?1:-1;for(let d=1;d<8;d++){if(!add(r,c+f*d))break}for(let dy of [-1,1]){let yy=r+dy,xx=c-f;while(yy>=0&&yy<8&&xx>=0&&xx<8){if(!add(yy,xx))break;yy+=dy;xx-=f}}}
-if(p.t==='DO'){let f=p.c==='w'?1:-1;for(let d=1;d<=5;d++){let x=c+f*d;if(x<0||x>7)break;add(r,x)}}
+if(p.t==='WA'){
+  // 와스프: 앞쪽 직선 1개 + 뒤쪽 대각선 2개. 백은 오른쪽, 흑은 왼쪽을 향해.
+  const forwardX=p.c==='w'?1:-1;
+  slide([[0,forwardX],[-1,-forwardX],[1,-forwardX]]);
+}
+if(p.t==='DO'){
+  // 도저: 앞쪽 가로 방향으로 최대 5칸. 경로의 기물은 뛰어넘고, 빈 칸 또는 적 기물 칸에만 착지.
+  const forwardX=p.c==='w'?1:-1;
+  for(let step=1;step<=5;step++){
+    const x=c+forwardX*step;
+    if(x<0||x>7)break;
+    const target=board[r][x];
+    if(!target||target.c!==p.c)out.push({r,c:x});
+  }
+}
 
 if(p.t==='WM')slide(p.wmNext==='R'?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,1],[1,-1],[-1,1],[-1,-1]]);return out}
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
