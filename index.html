@@ -339,8 +339,8 @@ const makeGrid=(size,marks)=>{const mid=Math.floor(size/2),cells=Array.from({len
 const panel=(label,grid,legend)=>'<div class="move-diagram"><div class="move-diagram-label">'+label+'</div>'+grid+'<div class="move-legend"><span>● 현재 위치</span>'+legend+'</div></div>';
 const jumps=(mark,m)=>[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([y,x])=>mark(m+y,m+x,'jump'));
 if(t==='TR'){const grid=makeGrid(7,(mark,m)=>{for(const [dy,dx] of [[1,0],[-1,0],[0,1],[0,-1]])for(let d=1;d<=3;d++)mark(m+dy*d,m+dx*d);jumps(mark,m)});return panel('가로·세로 직선 + L자 도약',grid,'<span>• 직선 이동</span><span>◆ L자 도약</span>')}
-if(t==='WA'){const grid=makeGrid(7,(mark,m)=>{for(let d=1;d<=3;d++){mark(m,m+d);for(const dy of [-1,1])mark(m+dy*d,m-d)}});return panel('앞쪽 직선 한 방향 + 뒤쪽 대각선 두 방향',grid,'<span>• 앞쪽 직선 이동</span><span>• 뒤쪽 대각선 이동</span><span>백 기준 · 흑은 반대 방향</span>)}
-if(t==='DO'){const grid=makeGrid(11,(mark,m)=>{for(let d=1;d<=5;d++)mark(m,m+d,'jump')});return panel('전방 가로 최대 다섯 칸 · 기물 뛰어넘기 가능',grid,'<span>◆ 최대 5칸까지 이동</span><span>◆ 경로의 기물 뛰어넘기 가능</span><span>백은 오른쪽 · 흑은 왼쪽</span>)}
+if(t==='WA'){const grid=makeGrid(7,(mark,m)=>{for(let d=1;d<=3;d++){mark(m,m+d);for(const dy of [-1,1])mark(m+dy*d,m-d)}});return panel('앞쪽 직선 한 방향 + 뒤쪽 대각선 두 방향',grid,'<span>• 앞쪽 직선 이동</span><span>• 뒤쪽 대각선 이동</span><span>백 기준 · 흑은 반대 방향</span>')}
+if(t==='DO'){const grid=makeGrid(11,(mark,m)=>{for(let d=1;d<=5;d++)mark(m,m+d,'jump')});return panel('전방 가로 최대 다섯 칸 · 기물 뛰어넘기 가능',grid,'<span>◆ 최대 5칸까지 이동</span><span>◆ 경로의 기물 뛰어넘기 가능</span><span>백은 오른쪽 · 흑은 왼쪽</span>')}
 if(t==='WM'){const bishop=makeGrid(7,(mark,m)=>{for(const [dy,dx] of [[1,1],[1,-1],[-1,1],[-1,-1]])for(let d=1;d<=3;d++)mark(m+dy*d,m+dx*d)});const rook=makeGrid(7,(mark,m)=>{for(const [dy,dx] of [[1,0],[-1,0],[0,1],[0,-1]])for(let d=1;d<=3;d++)mark(m+dy*d,m+dx*d)});return panel('비숍형 · 대각선 이동',bishop,'<span>• 대각선 방향</span>')+panel('룩형 · 가로·세로 이동',rook,'<span>• 가로·세로 방향</span>')}
 return ''
 }
