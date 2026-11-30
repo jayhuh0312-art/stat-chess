@@ -34,7 +34,7 @@ function pieceIcon(t,variant='B'){
 const basic={P:'♟',N:'♞',B:'♝',R:'♜',Q:'♛',K:'♚'};
 if(basic[t])return '<span class="classic-piece">'+basic[t]+'</span>';
 const shapes={
-TR:'<rect x="15" y="5" width="8" height="12"/><rect x="28" y="5" width="8" height="12"/><rect x="41" y="5" width="8" height="12"/><path d="M11 16H53V24H47V45L43 50H21L17 45V24H11Z"/><path d="M31 23L23 35H30L26 46L42 31H34L38 23Z"/><path d="M12 48H52V54H12Z"/><path d="M7 54H57V60H7Z"/>',
+TR:'<path d="M18 12H46L51 17H13Z"/><path d="M23 7H41L46 12H18Z"/><rect x="29" y="3" width="6" height="4"/><path d="M10 17H54V24H48V45L43 50H21L16 45V24H10Z"/><path d="M31 25L23 36H30L26 46L42 32H34L38 25Z"/><path d="M12 48H52V54H12Z"/><path d="M7 54H57V60H7Z"/>',
 WA:'<path d="M31 17 18 7 8 14l13 17 8-3 3 8-7 12 7 9 7-9-7-12 3-8 8 3 13-17-10-7-12 10-6-3z"/><rect x="29" y="5" width="4" height="8"/><rect x="36" y="7" width="4" height="7"/><rect x="18" y="29" width="28" height="5"/><rect x="23" y="34" width="18" height="17"/><rect x="15" y="51" width="34" height="6"/>',
 DO:'<path d="M32 4 45 18 39 25 49 31 40 38 32 32 24 38 15 31 25 25 19 18Z"/><path d="M23 29H41V48H23Z"/><path d="M17 48H47V54H17Z"/><path d="M11 54H53V60H11Z"/>',
 BA:'<path d="M15 52V39L9 31 18 24 23 10 39 12 53 25 48 39 39 47V53Z"/><path d="M38 26 60 31 39 37Z"/><rect x="29" y="18" width="5" height="5"/><rect x="17" y="52" width="34" height="7"/>',
