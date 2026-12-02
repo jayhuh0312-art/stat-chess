@@ -404,6 +404,55 @@
   filter:drop-shadow(1px 0 0 #f2f2f2) drop-shadow(-1px 0 0 #f2f2f2)
          drop-shadow(0 1px 0 #f2f2f2) drop-shadow(0 -1px 0 #f2f2f2)!important;
 }
+
+/* Refine custom-piece outlines: thin like the classic pawn, never heavy shadows. */
+.piece.white .piece-svg.sculpture-art,
+.piece.black .piece-svg.sculpture-art,
+.deck-glyph .piece-svg.sculpture-art{
+  filter:none!important;
+}
+.piece-svg.sculpture-art .sc-base,
+.piece-svg.sculpture-art .sc-base-rim,
+.piece-svg.sculpture-art .sc-rook-body,
+.piece-svg.sculpture-art .sc-rook-shoulder,
+.piece-svg.sculpture-art .sc-censer-bowl,
+.piece-svg.sculpture-art .sc-censer-lid,
+.piece-svg.sculpture-art .sc-censer-neck,
+.piece-svg.sculpture-art .sc-face,
+.piece-svg.sculpture-art .sc-head,
+.piece-svg.sculpture-art .sc-crown,
+.piece-svg.sculpture-art .sc-brow,
+.piece-svg.sculpture-art .sc-beak,
+.piece-svg.sculpture-art .sc-neck,
+.piece-svg.sculpture-art .sc-wing,
+.piece-svg.sculpture-art .sc-thorax,
+.piece-svg.sculpture-art .sc-abdomen,
+.piece-svg.sculpture-art .sc-tower,
+.piece-svg.sculpture-art .sc-roof,
+.piece-svg.sculpture-art .sc-ear,
+.piece-svg.sculpture-art .sc-cheek-feather,
+.piece-svg.sculpture-art .sc-mask,
+.piece-svg.sculpture-art .sc-antler,
+.piece-svg.sculpture-art .sc-censer-finial,
+.piece-svg.sculpture-art .sc-rook-crenel,
+.piece-svg.sculpture-art .sc-blade,
+.piece-svg.sculpture-art .sc-hub,
+.piece-svg.sculpture-art .sc-hub-core{
+  stroke:#292929!important;
+  stroke-width:.65!important;
+  stroke-linejoin:round!important;
+  stroke-linecap:round!important;
+}
+.piece-svg.sculpture-art .sc-antler-white{stroke:#292929!important;stroke-width:.65!important}
+/* Wasp legs are solid, opaque strokes matching the piece body, not hollow outlines. */
+.piece-svg.sculpture-art .sc-leg{
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:3.1!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  opacity:1!important;
+}
 </style></head><body><div id="app"><header><div class="logo">STAT <span>CHESS</span></div><div class="muted">전략 · 능력치 · 체스</div></header>
 <main id="home" class="home"><h1>STAT CHESS</h1><div class="sub">새로운 방식의 체스</div><img class="home-thumb" src="thumbnail.svg" alt="STAT CHESS 게임 썸네일"><div class="menu"><button onclick="openAiSetup()"><span>인공지능 대전</span><span>↗</span></button><button onclick="start('offline')"><span>2인 대전</span><span>↗</span></button><button onclick="showDeck()"><span>덱</span><span>▦</span></button><button onclick="showStats()"><span>능력치</span><span>⚙</span></button><button onclick="showTutorial()"><span>튜토리얼</span><span>?</span></button><button onclick="showAudioSettings()"><span>소리 설정</span><span>♫</span></button></div><div class="foot">클래식 체스 · 능력치 설정</div><div class="studio-link" aria-label="제작 스튜디오">SOSstudio</div></main>
 <section id="studio" class="hidden"><div class="studio-page"><div class="studio-top"><div><div class="studio-kicker">GAME DEVELOPMENT TEAM</div><h2>SOSstudio</h2></div><button onclick="home()">홈으로</button></div><p class="studio-intro">SOSstudio는 친구들과 함께 게임을 기획하고 개발하는 작은 게임 제작 팀이야.</p><div class="studio-member"><div class="studio-number">01</div><div><h3>허제이</h3><p>사장 · 개발부<br>대부분의 게임 개발</p></div></div><div class="studio-member"><div class="studio-number">02</div><div><h3>김한준</h3><p>기획부<br>다른 게임 개발</p></div></div><div class="studio-member"><div class="studio-number">03</div><div><h3>장서진</h3><p>기획부<br>다른 게임 아이디어 벤치마킹</p></div></div><div class="studio-member"><div class="studio-number">04</div><div><h3>김가빈</h3><p>디자인부<br>모든 그림 디자인</p></div></div><div class="studio-member"><div class="studio-number">05</div><div><h3>강희준</h3><p>기획부<br>거의 모든 게임의 아이디어 구상</p></div></div><div class="studio-end">SOSstudio · BUILT TO CREATE</div></div></section><section id="game" class="hidden"><div class="head"><div><div class="muted" id="modeLabel"></div><h2>체스판</h2></div><button onclick="home()">← HOME</button></div><div class="gamegrid"><div id="board" class="board"></div><aside class="side"><div id="bp" class="player"><b>흑</b><small id="bc">플레이어 2</small></div><div id="wp" class="player active"><b>백</b><small id="wc">플레이어 1</small></div><div id="status" class="status">백 차례야.</div><div class="scorebox"><div><small id="whiteScoreLabel">백 점수</small><b id="whiteScore">0점</b></div><div><small id="blackScoreLabel">흑 점수</small><b id="blackScore">0점</b></div></div><button class="soundbtn" id="soundToggle" onclick="toggleSound()">효과음 켜짐</button><button class="soundbtn" id="musicToggle" onclick="toggleMusic()">배경 음악 켜짐</button><button class="soundbtn" onclick="showAudioSettings()">음량 설정 ⚙</button><div class="combat-history"><h3>전투 · 이동 기록</h3><div id="combatEvents" class="combat-events"><div class="combat-empty">아직 기록이 없어.</div></div></div><div class="actions"><button onclick="reset()">다시 시작</button><button onclick="home()">나가기</button></div><h3>게임 규칙</h3><p class="notice">기물을 한 번 누르면 선택돼. 이동할 칸을 누르면 이동하고, 기물을 빠르게 두 번 누르면 스탯을 확인할 수 있어. 게임 중에는 스탯을 변경할 수 없어.</p></aside></div></section>
